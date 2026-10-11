@@ -36,6 +36,9 @@ import com.example.maestro.data.model.Category
 import com.example.maestro.data.model.Product
 import com.example.maestro.ui.theme.MaestroTheme
 import kotlinx.coroutines.delay
+import com.example.maestro.network.RetrofitInstance
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.compose.runtime.collectAsState
 
 // 1. Komponen Kartu Produk
 @Composable
@@ -138,39 +141,24 @@ fun CategoryItem(category: Category, isSelected: Boolean, onClick: () -> Unit) {
 // 3. Layar Utama Daftar Produk (Stateful)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
 fun DaftarProdukScreen(navController: NavController? = null) {
-    var selectedCategoryId by rememberSaveable { mutableStateOf(DummyData.categories.firstOrNull()?.id) }
-    var searchQuery by rememberSaveable { mutableStateOf("") }
-    var isLoading by remember { mutableStateOf(false) }
-    var filteredProducts by remember { mutableStateOf(emptyList<Product>()) }
+    val viewModel: DaftarProdukViewModel = viewModel()
+    val uiState by viewModel.uiState.collectAsState()
 
-    LaunchedEffect(key1 = selectedCategoryId, key2 = searchQuery) {
-        isLoading = true
-        delay(1000)
-
-        val filteredByCategory = if (selectedCategoryId != null) {
-            DummyData.products.filter { it.category_id == selectedCategoryId }
-        } else {
-            DummyData.products
-        }
-
-        filteredProducts = if (searchQuery.isBlank()) {
-            filteredByCategory
-        } else {
-            filteredByCategory.filter { it.name.contains(other = searchQuery, ignoreCase = true) }
-        }
-
-        isLoading = false
-    }
+    // Handlers to update ViewModel state
+    val onCategorySelected: (Int?) -> Unit = { viewModel.setCategoryId(it) }
+    val onSearchQueryChange: (String) -> Unit = { viewModel.setSearchQuery(it) }
 
     StatelessDaftarProduct(
         categories = DummyData.categories,
-        selectedCategoryId = selectedCategoryId,
-        onCategorySelected = { selectedCategoryId = it },
-        searchQuery = searchQuery,
-        onSearchQueryChange = { searchQuery = it },
-        isLoading = isLoading,
-        products = filteredProducts,
+        selectedCategoryId = uiState.selectedCategoryId,
+        onCategorySelected = onCategorySelected,
+        searchQuery = uiState.searchQuery,
+        onSearchQueryChange = onSearchQueryChange,
+        isLoading = uiState.isLoading,
+        products = uiState.products,
         onProductClick = { product ->
             navController?.navigate("detail/${product.id}")
         },
@@ -179,6 +167,7 @@ fun DaftarProdukScreen(navController: NavController? = null) {
         }
     )
 }
+
 
 // 4. Komponen UI Stateless
 @OptIn(ExperimentalMaterial3Api::class)

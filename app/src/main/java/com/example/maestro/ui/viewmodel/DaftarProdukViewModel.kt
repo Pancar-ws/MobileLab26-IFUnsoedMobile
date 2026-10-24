@@ -1,4 +1,4 @@
-package com.example.maestro.ui.screen
+package com.example.maestro.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:belajar_flutter/hello_world.dart';
 import 'package:belajar_flutter/column_widget.dart';
 import 'package:belajar_flutter/row_widget.dart';
-import 'package:belajar_flutter/ui/produk_form.dart';
-import 'package:belajar_flutter/ui/produk_page.dart';
 import 'package:belajar_flutter/login_page.dart';
 import 'package:belajar_flutter/home_page.dart';
 import 'package:belajar_flutter/about_page.dart';
+import 'package:belajar_flutter/ui/login_page.dart';
+import 'package:belajar_flutter/ui/registrasi_page.dart';
+import 'package:belajar_flutter/ui/produk_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -18,7 +19,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Praktikum Flutter',
+      title: 'Praktikum Flutter IF Unsoed',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
@@ -41,6 +42,37 @@ class MainMenuPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          // ================= MODUL 4 =================
+          const Text(
+            'MODUL 4: CRUD & Toko Kita',
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.teal),
+          ),
+          const SizedBox(height: 8),
+          _menuItem(
+            context,
+            icon: Icons.store,
+            title: '1. List Produk (CRUD Toko Kita)',
+            subtitle: 'Daftar produk, tombol tambah, detail, ubah & dialog hapus',
+            destination: const ProdukPage(),
+          ),
+          _menuItem(
+            context,
+            icon: Icons.account_circle,
+            title: '2. Login Toko Kita',
+            subtitle: 'Form Login dengan validasi & link menuju Registrasi',
+            destination: const LoginPageTokoKita(),
+          ),
+          _menuItem(
+            context,
+            icon: Icons.person_add,
+            title: '3. Registrasi Toko Kita',
+            subtitle: 'Form Registrasi dengan validasi Nama, Email & Password',
+            destination: const RegistrasiPage(),
+          ),
+
+          const Divider(height: 32, thickness: 1.5),
+
+          // ================= MODUL 3 =================
           const Text(
             'MODUL 3: Routes, Side Menu & Local Storage',
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.blue),
@@ -67,7 +99,10 @@ class MainMenuPage extends StatelessWidget {
             subtitle: 'Halaman kedua dengan integrasi Drawer Sidemenu',
             destination: const AboutPage(),
           ),
+
           const Divider(height: 32, thickness: 1.5),
+
+          // ================= MODUL 2 =================
           const Text(
             'MODUL 2: Pengenalan & Desain Widget',
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.indigo),
@@ -94,20 +129,6 @@ class MainMenuPage extends StatelessWidget {
             subtitle: 'Menyusun komponen horizontal (Row 1 - 4)',
             destination: const RowWidget(),
           ),
-          _menuItem(
-            context,
-            icon: Icons.edit_note,
-            title: '4. Form Produk & Detail',
-            subtitle: 'StatefulWidget, TextField, dan kirim data',
-            destination: const ProdukForm(),
-          ),
-          _menuItem(
-            context,
-            icon: Icons.list_alt,
-            title: '5. List Data Produk (ListView)',
-            subtitle: 'ListView dengan Card dan ListTile',
-            destination: const ProdukPage(),
-          ),
         ],
       ),
     );
@@ -125,8 +146,8 @@ class MainMenuPage extends StatelessWidget {
       elevation: 2,
       child: ListTile(
         leading: CircleAvatar(
-          backgroundColor: Colors.blue.shade100,
-          child: Icon(icon, color: Colors.blue.shade800),
+          backgroundColor: Colors.teal.shade50,
+          child: Icon(icon, color: Colors.teal.shade700),
         ),
         title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
         subtitle: Text(subtitle),

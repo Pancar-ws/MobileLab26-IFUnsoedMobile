@@ -104,4 +104,4 @@ Menggunakan package **`shared_preferences`**:
 
 | Home Screen (Cuaca Terkini) | 7-Day Forecast & Metrik | Search & Lokasi Favorit |
 | :---: | :---: | :---: |
-| *(Letakkan screenshot Home di sini)* | *(Letakkan screenshot Forecast di sini)* | *(Letakkan screenshot Search di sini)* |
+| <img src="screenshots/home.jpeg" width="240" alt="Home Screen" /> | <img src="screenshots/forecast.jpeg" width="240" alt="Forecast & Metrik" /> | <img src="screenshots/search.jpeg" width="240" alt="Search Screen" /> |

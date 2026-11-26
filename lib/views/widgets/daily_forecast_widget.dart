@@ -66,9 +66,18 @@ class DailyForecastWidget extends StatelessWidget {
               } else if (index == 1) {
                 dayLabel = 'Besok';
               } else {
-                dayLabel = DateFormat('EEEE', 'id_ID').format(item.date);
+                try {
+                  dayLabel = DateFormat('EEEE', 'id_ID').format(item.date);
+                } catch (_) {
+                  dayLabel = DateFormat('EEEE').format(item.date);
+                }
               }
-              final dateLabel = DateFormat('d MMM', 'id_ID').format(item.date);
+              String dateLabel;
+              try {
+                dateLabel = DateFormat('d MMM', 'id_ID').format(item.date);
+              } catch (_) {
+                dateLabel = DateFormat('d MMM').format(item.date);
+              }
 
               return Padding(
                 padding:

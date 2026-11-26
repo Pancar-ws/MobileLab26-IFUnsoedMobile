@@ -16,8 +16,13 @@ class CurrentWeatherCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final condition =
         WeatherCodeHelper.getCondition(currentWeather.weatherCode);
-    final nowFormatted =
-        DateFormat('EEEE, d MMMM yyyy', 'id_ID').format(DateTime.now());
+    String nowFormatted;
+    try {
+      nowFormatted =
+          DateFormat('EEEE, d MMMM yyyy', 'id_ID').format(DateTime.now());
+    } catch (_) {
+      nowFormatted = DateFormat('EEEE, d MMMM yyyy').format(DateTime.now());
+    }
 
     return Container(
       width: double.infinity,
